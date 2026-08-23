@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "shivam-online-services",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

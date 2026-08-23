@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shivam Online Services - Ultra Digital Seva & Cyber Cafe Portal</title>
+  <meta name="description" content="Premier CSC Digital Services Ecosystem in Sahebganj, Muzaffarpur, Bihar. 200+ Online Government Services, University Portals, AEPS Banking, IRCTC Train Booking, PDF Studio, and Instant Recharges.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Pro CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#0052cc',
+              600: '#0047b3',
+              700: '#003d99',
+            },
+            paytm: '#00b9f1',
+            phonepe: '#5f259f',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="has-bottom-nav min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==========================================
+       TOP NOTIFICATION TICKER / ANNOUNCEMENTS
+       ========================================== -->
+  <div class="bg-slate-950 text-white text-xs py-2 px-4 overflow-hidden border-b border-slate-800 flex items-center z-50">
+    <div class="flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 text-white text-[11px] font-extrabold px-3 py-0.5 rounded-full flex-shrink-0 z-10 shadow-sm">
+      <i class="fa-solid fa-bullhorn text-[10px] animate-bounce"></i> LIVE UPDATES
+    </div>
+    <div class="overflow-hidden whitespace-nowrap w-full ml-3">
+      <div id="hero-ticker-content" class="animate-marquee inline-block text-slate-300">
+        <!-- Dynamically filled by app.js -->
+        <span>Loading latest BRABU, LNMU & Bihar Government Portal Updates...</span>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-4 text-slate-400 text-xs flex-shrink-0 pl-4 border-l border-slate-800">
+      <span><i class="fa-solid fa-phone text-emerald-400 mr-1"></i> 9110155903</span>
+      <span><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i> Sahebganj, Muzaffarpur</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN NAVIGATION HEADER
+       ========================================== -->
+  <header class="sticky top-0 z-40 glass-nav transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="APP.navigate('home')">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-400 flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-500/30 ring-2 ring-white/20 transform hover:scale-105 transition">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Shivam<span class="text-blue-600 dark:text-cyan-400">Online</span></span>
+              <span class="px-1.5 py-0.5 text-[10px] font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-cyan-300 rounded uppercase">CSC SEVA</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium tracking-wide">Cyber Cafe & Digital Seva Kendra • Sahebganj, Bihar</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7">
+          <a href="#home" data-nav="home" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">Home</a>
+          <a href="#services" data-nav="services" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">200+ Services</a>
+          <a href="#recharge" data-nav="recharge" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">Recharge & Bills</a>
+          <a href="#university" data-nav="university" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">Universities & Colleges</a>
+          <a href="#travel" data-nav="travel" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">Travel Booking</a>
+          <a href="#digital-tools" data-nav="digital-tools" class="nav-link-item text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition py-2">PDF Studio</a>
+        </nav>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-3">
+          
+          <!-- Search Button -->
+          <button class="open-search-btn p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-2 text-xs font-semibold">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            <span class="hidden sm:inline">Search Services</span>
+            <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] bg-slate-200 dark:bg-slate-700 rounded font-mono text-slate-500">Ctrl+K</kbd>
+          </button>
+
+          <!-- Customer Wallet Quick Pill -->
+          <div onclick="APP.navigate('customer-portal')" class="cursor-pointer hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 transition">
+            <div class="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+              <span class="text-[10px] text-emerald-600 dark:text-emerald-400 block font-semibold leading-none">Wallet</span>
+              <span class="user-wallet-display text-xs font-black text-emerald-800 dark:text-emerald-300">₹2,450.00</span>
+            </div>
+            <button onclick="event.stopPropagation(); openWalletTopup();" class="ml-1 px-1.5 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[10px] font-bold">+</button>
+          </div>
+
+          <!-- Role Switcher -->
+          <div class="relative">
+            <select id="global-role-switcher" class="text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+              <option value="customer">👤 Customer Portal</option>
+              <option value="merchant">🏪 Merchant Desk</option>
+              <option value="admin">⚙️ Super Admin</option>
+            </select>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle Theme">
+            <i class="theme-icon fa-solid fa-moon text-base"></i>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       VIEW: HOME (₹2 Lakh Standard Animated Suite)
+       ========================================== -->
+  <main id="view-home" class="app-view flex-1">
+    
+    <!-- Hero Banner with Live Cyber Cafe Heartbeat ECG & Biometric Pulse -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white py-12 lg:py-20">
+      <!-- Ambient Glow Blobs -->
+      <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Official CSC Digital Seva Kendra Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/80 border border-blue-400/40 backdrop-blur-xl shadow-lg">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-extrabold text-cyan-300 tracking-wider">OFFICIAL CSC DIGITAL SEVA KENDRA</span>
+              <span class="text-[11px] text-slate-300 hidden sm:inline">• Sahebganj, Muzaffarpur, Bihar</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              Bihar's Premier <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300">Digital Seva & Cyber Cafe</span> Portal
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+              200+ Central & Bihar Government Services, AEPS Banking, BRABU & LNMU University Admissions, IRCTC Train Booking, and High-Speed PDF Tools with 100% verified tracking.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+              <button onclick="APP.navigate('services')" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-extrabold text-sm shadow-xl shadow-blue-600/30 flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-list-check"></i> Explore 200+ Services
+              </button>
+              <button onclick="APP.navigate('university')" class="px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-extrabold text-sm backdrop-blur-md flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-graduation-cap text-amber-400"></i> Universities & Colleges
+              </button>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div>
+                <span class="text-2xl sm:text-3xl font-black text-cyan-400">200+</span>
+                <p class="text-xs text-slate-400 mt-0.5">Verified Services</p>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl font-black text-emerald-400">99.8%</span>
+                <p class="text-xs text-slate-400 mt-0.5">Success Rate</p>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl font-black text-amber-400">50,000+</span>
+                <p class="text-xs text-slate-400 mt-0.5">Citizens Assisted</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Quick Action Card -->
+          <div class="lg:col-span-5">
+            <div class="p-6 sm:p-8 rounded-3xl bg-white/10 dark:bg-slate-900/70 border border-white/20 backdrop-blur-2xl shadow-2xl space-y-5">
+              
+              <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-bolt"></i>
+                  </div>
+                  <h3 class="font-bold text-sm text-white">Instant Service Counters</h3>
+                </div>
+                <span class="text-[11px] font-bold text-cyan-300 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Counters
+                </span>
+              </div>
+
+              <!-- Quick Action Grid -->
+              <div class="grid grid-cols-2 gap-3">
+                <div onclick="APP.openServiceApply('aadh-01')" class="cursor-pointer p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition">
+                  <i class="fa-solid fa-fingerprint text-xl text-blue-400 mb-2 block"></i>
+                  <span class="font-bold text-xs text-white block">Aadhaar Services</span>
+                  <span class="text-[10px] text-slate-300">Update & PVC Card</span>
+                </div>
+                <div onclick="APP.openServiceApply('pan-01')" class="cursor-pointer p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition">
+                  <i class="fa-solid fa-id-card text-xl text-cyan-400 mb-2 block"></i>
+                  <span class="font-bold text-xs text-white block">PAN Card (49A)</span>
+                  <span class="text-[10px] text-slate-300">New & Corrections</span>
+                </div>
+                <div onclick="APP.openServiceApply('rtps-01')" class="cursor-pointer p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition">
+                  <i class="fa-solid fa-certificate text-xl text-emerald-400 mb-2 block"></i>
+                  <span class="font-bold text-xs text-white block">Bihar RTPS</span>
+                  <span class="text-[10px] text-slate-300">Caste, Income, Niwas</span>
+                </div>
+                <div onclick="APP.navigate('university')" class="cursor-pointer p-3 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 transition">
+                  <i class="fa-solid fa-graduation-cap text-xl text-amber-400 mb-2 block"></i>
+                  <span class="font-bold text-xs text-white block">BRABU & Colleges</span>
+                  <span class="text-[10px] text-slate-300">Exam Forms & Results</span>
+                </div>
+              </div>
+
+              <!-- Quick Mobile Recharge Snippet -->
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <span class="text-xs font-bold text-slate-200 block">⚡ Quick Mobile Recharge (All Operators)</span>
+                <div class="flex gap-2">
+                  <input type="tel" id="hero-quick-mobile" placeholder="10-digit Mobile" maxlength="10" value="9110155903" class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
+                  <button onclick="APP.navigate('recharge')" class="px-5 py-2 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black text-xs rounded-xl transition flex-shrink-0">
+                    View Plans
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-check text-emerald-400"></i> Encrypted with 256-bit SSL Security • NPCI Registered
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Service Categories Pill Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+      <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700/80 grid grid-cols-4 sm:grid-cols-8 gap-4 text-center">
+        
+        <div onclick="APP.navigate('services'); APP.renderAllServicesList('aadhaar');" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-fingerprint"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Aadhaar</span>
+        </div>
+
+        <div onclick="APP.navigate('services'); APP.renderAllServicesList('pan');" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">PAN Card</span>
+        </div>
+
+        <div onclick="APP.navigate('services'); APP.renderAllServicesList('voter');" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-check-to-slot"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Voter ID</span>
+        </div>
+
+        <div onclick="APP.navigate('recharge')" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Recharge</span>
+        </div>
+
+        <div onclick="APP.openServiceApply('srv-ext-11')" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-yellow-50 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Electricity</span>
+        </div>
+
+        <div onclick="APP.navigate('services'); APP.renderAllServicesList('banking');" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Banking</span>
+        </div>
+
+        <div onclick="APP.navigate('university')" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">University</span>
+        </div>
+
+        <div onclick="APP.navigate('travel')" class="cursor-pointer group flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Travel</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Popular Services Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400">CITIZEN FIRST SERVICES</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">Featured Online Services</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Instant application submission with live government tracking receipt.</p>
+        </div>
+        <button onclick="APP.navigate('services')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 font-bold text-xs transition flex items-center gap-2 self-start sm:self-auto">
+          View All 200+ Services <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+      <div id="featured-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Filled by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       VIEW: 200+ SERVICES MASTER CATALOG
+       ========================================== -->
+  <main id="view-services" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-black text-slate-900 dark:text-slate-100">All Digital Services Master Catalog</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete directory of 200+ government, financial, educational and citizen services.</p>
+      </div>
+      <span id="services-count-badge" class="px-4 py-2 bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-cyan-300 font-bold text-xs rounded-xl self-start md:self-auto">
+        208 Services Available
+      </span>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+      <button onclick="APP.renderAllServicesList('all')" data-cat="all" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">All 200+ Services</button>
+      <button onclick="APP.renderAllServicesList('aadhaar')" data-cat="aadhaar" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Aadhaar (10)</button>
+      <button onclick="APP.renderAllServicesList('pan')" data-cat="pan" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">PAN Card (10)</button>
+      <button onclick="APP.renderAllServicesList('voter')" data-cat="voter" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Voter ID (10)</button>
+      <button onclick="APP.renderAllServicesList('certificate')" data-cat="certificate" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">RTPS & Land (15+)</button>
+      <button onclick="APP.renderAllServicesList('banking')" data-cat="banking" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Banking & AEPS (15+)</button>
+      <button onclick="APP.renderAllServicesList('insurance')" data-cat="insurance" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Insurance (10)</button>
+      <button onclick="APP.renderAllServicesList('scholarship')" data-cat="scholarship" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Scholarships & Schemes (15)</button>
+      <button onclick="APP.renderAllServicesList('gst')" data-cat="gst" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">GST & Tax (12)</button>
+      <button onclick="APP.renderAllServicesList('university')" data-cat="university" class="service-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition flex-shrink-0">Universities & Exams</button>
+    </div>
+
+    <!-- Master Services Grid -->
+    <div id="all-services-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Filled by app.js -->
+    </div>
+  </main>
+
+  <!-- ==========================================
+       VIEW: RECHARGE & BILL PAYMENTS
+       ========================================== -->
+  <main id="view-recharge" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8">
+      <h1 class="text-3xl font-black text-slate-900 dark:text-slate-100">Recharge & Bill Payments</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mobile recharge with 20 plans per operator, DTH packs, electricity and utility bills.</p>
+    </div>
+
+    <!-- Operator Selector Bar -->
+    <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm mb-8 space-y-6">
+      <div>
+        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide mb-3">1. Select Mobile Operator</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          
+          <div onclick="APP.selectOperator('jio')" data-op="jio" class="operator-pill-btn ring-2 ring-blue-600 bg-blue-50 dark:bg-blue-900/30 cursor-pointer p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm">JIO</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Jio Prepaid</h4>
+              <span class="text-[11px] text-slate-500">True 5G Unlimited</span>
+            </div>
+          </div>
+
+          <div onclick="APP.selectOperator('airtel')" data-op="airtel" class="operator-pill-btn cursor-pointer p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition">
+            <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-black text-sm">AIR</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Airtel</h4>
+              <span class="text-[11px] text-slate-500">5G Plus Network</span>
+            </div>
+          </div>
+
+          <div onclick="APP.selectOperator('vi')" data-op="vi" class="operator-pill-btn cursor-pointer p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-black text-sm">Vi</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Vodafone Idea</h4>
+              <span class="text-[11px] text-slate-500">Hero Unlimited</span>
+            </div>
+          </div>
+
+          <div onclick="APP.selectOperator('bsnl')" data-op="bsnl" class="operator-pill-btn cursor-pointer p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-sm">BSNL</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">BSNL Mobile</h4>
+              <span class="text-[11px] text-slate-500">Value Super Saver</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Number Input -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+        <div class="sm:col-span-6">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Mobile Number</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-xs text-slate-400">+91</span>
+            <input type="tel" id="recharge-mobile-input" maxlength="10" value="9110155903" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-12 pr-4 py-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+        <div class="sm:col-span-6">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Circle / Region</label>
+          <input type="text" readonly value="Bihar & Jharkhand Circle" class="w-full bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan Category Filters -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-3 mb-6">
+      <div class="flex items-center gap-6 text-sm font-semibold">
+        <button onclick="APP.filterPlanTab('all')" data-plan-tab="all" class="plan-filter-tab border-b-2 border-blue-600 text-blue-600 font-bold pb-2 transition">All 20 Plans</button>
+        <button onclick="APP.filterPlanTab('unlimited')" data-plan-tab="unlimited" class="plan-filter-tab border-b-2 border-transparent text-slate-500 pb-2 transition">Unlimited Plans</button>
+        <button onclick="APP.filterPlanTab('data')" data-plan-tab="data" class="plan-filter-tab border-b-2 border-transparent text-slate-500 pb-2 transition">Data Boosters</button>
+        <button onclick="APP.filterPlanTab('validity')" data-plan-tab="validity" class="plan-filter-tab border-b-2 border-transparent text-slate-500 pb-2 transition">Validity & Annual</button>
+      </div>
+      <span id="operator-plans-count" class="text-xs font-bold text-slate-500">20 Plans Found</span>
+    </div>
+
+    <!-- Plans Grid -->
+    <div id="recharge-plans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <!-- Filled by app.js -->
+    </div>
+  </main>
+
+  <!-- ==========================================
+       VIEW: UNIVERSITIES & COLLEGES
+       (BRABU, LNMU, PATNA, MAGADH & 6 COLLEGES)
+       ========================================== -->
+  <main id="view-university" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-black text-slate-900 dark:text-slate-100">Bihar University & College Portals</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Official admission, examination form, admit card download and results desk.</p>
+      </div>
+
+      <!-- Horizontal vs Vertical View Switcher -->
+      <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <button onclick="APP.setUniversityViewMode('horizontal')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-sm">
+          <i class="fa-solid fa-grid-2"></i> Grid Cards
+        </button>
+        <button onclick="APP.setUniversityViewMode('vertical')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-blue-600">
+          <i class="fa-solid fa-list"></i> 1-Row Compact View
+        </button>
+      </div>
+    </div>
+
+    <!-- Universities Grid -->
+    <div class="mb-14">
+      <h3 class="text-xl font-black text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-indigo-600"></i> Major Universities (BRABU, LNMU, PU, Magadh)
+      </h3>
+      <div id="university-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Filled by app.js -->
+      </div>
+    </div>
+
+    <!-- 6 Muzaffarpur & Sahebganj Colleges (8 Exact Actions Each) -->
+    <div>
+      <div class="mb-6">
+        <h3 class="text-xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+          <i class="fa-solid fa-landmark text-indigo-600"></i> Muzaffarpur & Sahebganj Colleges Directory
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">All 8 standard options available for every college (Notice, UG/BCA/B.Ed Admission, Examination, Results & Admit Card).</p>
+      </div>
+
+      <div id="college-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Filled by app.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       VIEW: TRAVEL BOOKING HUB (Screenshots 1, 2, 5)
+       ========================================== -->
+  <main id="view-travel" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    
+    <!-- Screenshot 2 Match: Hero Banner with Scenic Backdrop & Tabs -->
+    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-900 text-white min-h-[380px] flex flex-col justify-between p-8 sm:p-12">
+      <!-- Background Image -->
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80" alt="Scenic Mountains" class="absolute inset-0 w-full h-full object-cover opacity-50">
+      
+      <!-- Top Text -->
+      <div class="relative z-10 text-center max-w-2xl mx-auto space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-black tracking-tight">Your Journey Begins Here</h1>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+          Book flights, trains, buses, and curated tour packages with Shivam Online Services. Fast, reliable, and secure.
+        </p>
+      </div>
+
+      <!-- Search Bar Box (Screenshot 2 Match) -->
+      <div class="relative z-10 max-w-4xl w-full mx-auto bg-white dark:bg-slate-900/90 rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/20 backdrop-blur-md text-slate-900 dark:text-slate-100 space-y-4">
+        <!-- Tabs -->
+        <div class="flex items-center gap-3 overflow-x-auto pb-2">
+          <button class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-2 shadow-md">
+            <i class="fa-solid fa-train"></i> Train
+          </button>
+          <button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-bold text-xs flex items-center gap-2">
+            <i class="fa-solid fa-plane"></i> Flight
+          </button>
+          <button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-bold text-xs flex items-center gap-2">
+            <i class="fa-solid fa-bus"></i> Bus
+          </button>
+          <button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-bold text-xs flex items-center gap-2">
+            <i class="fa-solid fa-hotel"></i> Hotel
+          </button>
+          <button class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-bold text-xs flex items-center gap-2">
+            <i class="fa-solid fa-umbrella-beach"></i> Packages
+          </button>
+        </div>
+
+        <!-- Inputs Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">From</span>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-solid fa-location-crosshairs text-blue-600"></i>
+              <input type="text" value="New Delhi (NDLS)" class="w-full bg-transparent font-bold text-xs text-slate-800 dark:text-slate-200 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="sm:col-span-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">To</span>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-solid fa-location-dot text-emerald-600"></i>
+              <input type="text" value="Muzaffarpur (MFP)" class="w-full bg-transparent font-bold text-xs text-slate-800 dark:text-slate-200 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-400 font-bold block uppercase">Date</span>
+            <div class="flex items-center gap-2 mt-1">
+              <i class="fa-regular fa-calendar text-blue-600"></i>
+              <input type="text" value="15 Nov 2024" class="w-full bg-transparent font-bold text-xs text-slate-800 dark:text-slate-200 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 flex items-center">
+            <button onclick="APP.renderTravelSection()" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-xs transition shadow-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot 1 Match: Train Results with Left Filters -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Filters (Screenshot 1 Match) -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+            <h3 class="font-black text-base text-slate-900 dark:text-slate-100">Filters</h3>
+            <button onclick="APP.setTrainFilterQuota('General'); APP.setTrainFilterTime('all'); APP.setTrainFilterType('all');" class="text-xs font-bold text-blue-600 dark:text-cyan-400 hover:underline">
+              Reset All
+            </button>
+          </div>
+
+          <!-- Quota -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-2">Quota</label>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                <input type="radio" name="train-quota" value="General" checked onchange="APP.setTrainFilterQuota('General')" class="accent-blue-600"> General
+              </label>
+              <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                <input type="radio" name="train-quota" value="Tatkal" onchange="APP.setTrainFilterQuota('Tatkal')" class="accent-blue-600"> Tatkal
+              </label>
+              <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                <input type="radio" name="train-quota" value="Ladies" onchange="APP.setTrainFilterQuota('Ladies')" class="accent-blue-600"> Ladies
+              </label>
+            </div>
+          </div>
+
+          <!-- Departure Time -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-2">Departure Time</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="APP.setTrainFilterTime('Morning')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 text-xs font-semibold text-center transition">
+                <i class="fa-solid fa-sun text-amber-500 mb-1 block"></i> Morning<br><span class="text-[10px] text-slate-400">06:00 - 12:00</span>
+              </button>
+              <button onclick="APP.setTrainFilterTime('Afternoon')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 text-xs font-semibold text-center transition">
+                <i class="fa-solid fa-sun text-orange-500 mb-1 block"></i> Afternoon<br><span class="text-[10px] text-slate-400">12:00 - 18:00</span>
+              </button>
+              <button onclick="APP.setTrainFilterTime('Evening')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 text-xs font-semibold text-center transition">
+                <i class="fa-solid fa-moon text-blue-500 mb-1 block"></i> Evening<br><span class="text-[10px] text-slate-400">18:00 - 00:00</span>
+              </button>
+              <button onclick="APP.setTrainFilterTime('Night')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-600 text-xs font-semibold text-center transition">
+                <i class="fa-solid fa-star-and-crescent text-indigo-500 mb-1 block"></i> Night<br><span class="text-[10px] text-slate-400">00:00 - 06:00</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Train Type -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-2">Train Type</label>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2"><input type="checkbox" checked onchange="APP.setTrainFilterType('Superfast')" class="accent-blue-600"> Superfast</span>
+                <span class="text-slate-400">12</span>
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2"><input type="checkbox" onchange="APP.setTrainFilterType('Express')" class="accent-blue-600"> Express</span>
+                <span class="text-slate-400">8</span>
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2"><input type="checkbox" onchange="APP.setTrainFilterType('Rajdhani')" class="accent-blue-600"> Rajdhani</span>
+                <span class="text-slate-400">2</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Train Results List (Screenshot 1 Match) -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700">
+          <div>
+            <h2 id="trains-found-count" class="text-2xl font-black text-slate-900 dark:text-slate-100">15 Trains found</h2>
+            <p class="text-xs text-slate-500">New Delhi to Muzaffarpur | 15 Nov 2024</p>
+          </div>
+          <div class="text-xs text-slate-500">
+            Sort by: <strong class="text-slate-900 dark:text-slate-100 font-bold">Departure (Earliest)</strong>
+          </div>
+        </div>
+
+        <div id="train-results-list" class="space-y-5">
+          <!-- Filled by app.js -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Screenshot 5 Match: The Bodhi Retreat & Spa Section -->
+    <div id="hotel-detail-container" class="pt-10 border-t border-slate-200 dark:border-slate-700">
+      <!-- Filled by app.js -->
+    </div>
+
+    <!-- Religious Tour Packages Grid -->
+    <div class="pt-10 border-t border-slate-200 dark:border-slate-700">
+      <h3 class="text-2xl font-black text-slate-900 dark:text-slate-100 mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-om text-amber-500"></i> Sacred Religious Tour Packages Ex-Bihar
+      </h3>
+      <div id="tour-packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Filled by app.js -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       VIEW: DIGITAL STUDIO & ALL PDF TOOLS
+       ========================================== -->
+  <main id="view-digital-tools" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    
+    <div>
+      <h1 class="text-3xl font-black text-slate-900 dark:text-slate-100">Digital Studio & All PDF Tools</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Comprehensive in-browser PDF utilities, passport photo maker, signature studio, and government KB resizer.</p>
+    </div>
+
+    <!-- Complete PDF Tools Suite Workspace -->
+    <div class="p-6 sm:p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-md space-y-6">
+      
+      <!-- PDF Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 border-b border-slate-100 dark:border-slate-700 no-scrollbar">
+        <button onclick="DIGITAL_TOOLS.switchPdfTool('merge')" data-tool="merge" class="pdf-tool-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-blue-600 text-white">
+          <i class="fa-solid fa-file-circle-plus"></i> PDF Merge
+        </button>
+        <button onclick="DIGITAL_TOOLS.switchPdfTool('split')" data-tool="split" class="pdf-tool-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-scissors"></i> PDF Split
+        </button>
+        <button onclick="DIGITAL_TOOLS.switchPdfTool('compress')" data-tool="compress" class="pdf-tool-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-file-zipper"></i> Compress (< 50KB)
+        </button>
+        <button onclick="DIGITAL_TOOLS.switchPdfTool('img-to-pdf')" data-tool="img-to-pdf" class="pdf-tool-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-images"></i> Image to PDF
+        </button>
+        <button onclick="DIGITAL_TOOLS.switchPdfTool('sign')" data-tool="sign" class="pdf-tool-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-file-signature"></i> Sign PDF
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <h3 id="pdf-workspace-title" class="text-xl font-black text-slate-900 dark:text-slate-100">PDF Merge & Combine Tool</h3>
+          <p id="pdf-workspace-desc" class="text-xs text-slate-500 leading-relaxed">
+            Select multiple PDF documents to merge into a single PDF.
+          </p>
+
+          <!-- Upload Dropzone -->
+          <div class="p-8 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-3xl text-center space-y-3 cursor-pointer hover:border-blue-500 transition">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-600"></i>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Drag & Drop PDF or Click to Select Files</p>
+            <input type="file" multiple accept=".pdf,image/*" class="hidden" id="pdf-master-upload">
+            <span class="text-[11px] text-slate-400 block">Supports PDF, JPG, PNG files up to 50MB</span>
+          </div>
+
+          <button id="pdf-workspace-action-btn" onclick="DIGITAL_TOOLS.handlePdfAction()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-xs transition shadow-lg">
+            <i class="fa-solid fa-file-circle-plus mr-1.5"></i> Merge PDFs Now
+          </button>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div id="pdf-result-feedback" class="hidden">
+            <!-- Filled on action -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Passport Studio & Signature & Certificate Maker -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- 1. Passport Photo Maker -->
+      <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-slate-100">Passport Photo Maker</h3>
+              <p class="text-xs text-slate-500">8 / 16 Photos on 4x6 / A4 sheet</p>
+            </div>
+          </div>
+          <button id="passport-download-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> Save Sheet
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Upload Photo</label>
+            <input type="file" id="passport-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Background</label>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="passport-bg" value="white" checked> White</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="passport-bg" value="blue"> Blue</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="passport-bg" value="red"> Red</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-4">
+            <label class="flex items-center gap-1.5 font-bold cursor-pointer"><input type="radio" name="passport-grid" value="8" checked> 8 Photos</label>
+            <label class="flex items-center gap-1.5 font-bold cursor-pointer"><input type="radio" name="passport-grid" value="16"> 16 Photos</label>
+          </div>
+          <label class="flex items-center gap-1.5 cursor-pointer text-slate-500"><input type="checkbox" id="passport-border" checked> Cutting Lines</label>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-900/50 p-2 flex items-center justify-center min-h-[200px]">
+          <canvas id="passport-canvas" class="max-w-full h-auto rounded shadow-sm"></canvas>
+        </div>
+      </div>
+
+      <!-- 2. Signature Studio -->
+      <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-signature"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-slate-100">Digital Signature Studio</h3>
+              <p class="text-xs text-slate-500">Draw & save transparent PNG</p>
+            </div>
+          </div>
+          <button id="sig-download-btn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> Save PNG
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2">
+            <label class="font-semibold">Ink:</label>
+            <select id="sig-color" class="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs">
+              <option value="#000000">Black</option>
+              <option value="#0052cc">Blue</option>
+              <option value="#10b981">Green</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sig-undo-btn" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 rounded text-xs">Undo</button>
+            <button id="sig-clear-btn" class="px-2.5 py-1 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded text-xs font-bold">Clear</button>
+          </div>
+        </div>
+
+        <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 p-2 cursor-crosshair">
+          <canvas id="signature-canvas" class="w-full h-44"></canvas>
+        </div>
+      </div>
+
+      <!-- 3. Official Certificate Generator -->
+      <div class="lg:col-span-2 p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-slate-100">Official Certificate Generator (Gold Seal)</h3>
+              <p class="text-xs text-slate-500">Generate verified certificates with gold foil seal & signatures</p>
+            </div>
+          </div>
+          <button id="cert-download-btn" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> Save Certificate
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block font-semibold mb-1">Recipient Name</label>
+            <input type="text" id="cert-input-name" value="Shivam Kumar" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Course / Description</label>
+            <input type="text" id="cert-input-course" value="Digital Citizen Seva Facilitation" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Certificate ID</label>
+            <input type="text" id="cert-input-id" value="SOS-CERT-2026-89412" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Issue Date</label>
+            <input type="text" id="cert-input-date" value="23 August 2026" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+          </div>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-900/50 p-2 flex items-center justify-center">
+          <canvas id="maker-cert-canvas" class="max-w-full h-auto rounded shadow-lg"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       VIEW: CUSTOMER PORTAL & WALLET
+       ========================================== -->
+  <main id="view-customer-portal" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-black text-slate-900 dark:text-slate-100">Customer Dashboard & Smart ID</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage service applications, view official digital Smart ID Card, and wallet passbook.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="APP.openKycSuccessModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-certificate"></i> View KYC Status
+        </button>
+        <button onclick="openWalletTopup()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Load Wallet
+        </button>
+      </div>
+    </div>
+
+    <!-- ID Card & Wallet Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Canvas Customer Smart ID Card -->
+      <div class="lg:col-span-7 p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <i class="fa-solid fa-id-badge text-blue-600"></i> Official Customer Smart ID Card
+          </h3>
+          <button onclick="window.print()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white transition">
+            <i class="fa-solid fa-print"></i> Print ID Card
+          </button>
+        </div>
+        <div class="flex items-center justify-center p-2 bg-slate-50 dark:bg-slate-900/50 rounded-2xl">
+          <canvas id="customer-id-canvas" class="max-w-full h-auto rounded-2xl shadow-xl"></canvas>
+        </div>
+      </div>
+
+      <!-- Wallet & Earnings Right -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white rounded-3xl shadow-xl shadow-blue-500/20 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-blue-200">SOS Direct Citizen Wallet</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">ACTIVE</span>
+          </div>
+          <div>
+            <span class="text-4xl font-black user-wallet-display">₹2,450.00</span>
+            <p class="text-xs text-blue-200 mt-1">Available for instant payments across all 200+ services</p>
+          </div>
+          <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+            <span>Citizen ID: <strong class="user-id-display font-mono">SOS-843125-903</strong></span>
+            <button onclick="openWalletTopup()" class="px-3 py-1.5 bg-white text-blue-900 rounded-xl font-black hover:bg-blue-50 transition">
+              + Top-up
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold text-slate-500">Referral Commission Earned</span>
+            <div class="text-xl font-black text-emerald-600 user-referral-display">₹450.00</div>
+          </div>
+          <button onclick="alert('Referral Code Copied: SHIVAM903\nShare with friends to earn ₹50 per registration.')" class="px-3 py-1.5 bg-blue-50 text-blue-600 dark:bg-blue-950 rounded-xl text-xs font-bold hover:bg-blue-600 hover:text-white transition">
+            Share Code
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Active Requests -->
+    <div>
+      <h3 class="text-xl font-black text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-blue-600"></i> My Service Applications
+      </h3>
+      <div id="customer-requests-list" class="space-y-3">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+
+    <!-- Transaction Ledger -->
+    <div>
+      <h3 class="text-xl font-black text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-receipt text-blue-600"></i> Wallet Transactions Passbook
+      </h3>
+      <div id="customer-transactions-list" class="space-y-2.5">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       VIEW: MERCHANT / AGENT PORTAL (Screenshot 3 Match)
+       ========================================== -->
+  <main id="view-merchant-portal" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Sidebar (Screenshot 3 Match) -->
+      <div class="lg:col-span-3 space-y-6">
+        
+        <!-- Merchant Profile Card -->
+        <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl font-black">
+              <i class="fa-solid fa-store"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900 dark:text-slate-100">Merchant Portal</h3>
+              <span class="text-xs font-bold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Verified Account</span>
+            </div>
+          </div>
+
+          <!-- Sidebar Nav Items -->
+          <nav class="space-y-1 pt-2">
+            <a href="#" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-3 shadow-md">
+              <i class="fa-solid fa-table-columns text-sm"></i> Dashboard
+            </a>
+            <a href="#" onclick="openWalletTopup()" class="px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-wallet text-sm"></i> Wallet
+            </a>
+            <a href="#" class="px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-receipt text-sm"></i> Transactions
+            </a>
+            <a href="#" class="px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-chart-line text-sm"></i> Reports
+            </a>
+            <a href="#" class="px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-gear text-sm"></i> Settings
+            </a>
+          </nav>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-700 space-y-2">
+            <button onclick="MERCHANT_PORTAL.loadCustomerWalletModal()" class="w-full py-2.5 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-cyan-300 rounded-xl font-bold text-xs hover:bg-blue-600 hover:text-white transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus"></i> Add Service
+            </button>
+            <button onclick="alert('Sahebganj Center Support: 9110155903')" class="w-full py-2 text-slate-500 hover:text-slate-800 text-xs font-semibold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-question"></i> Help Center
+            </button>
+            <button onclick="APP.navigate('home')" class="w-full py-2 text-red-500 hover:text-red-700 text-xs font-semibold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Main Content (Screenshot 3 Match) -->
+      <div class="lg:col-span-9 space-y-8">
+        
+        <!-- Top Row: Balance Card & Official Bohar Status Card -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Balance Card (Screenshot 3 Match) -->
+          <div class="md:col-span-7 p-6 sm:p-8 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white rounded-3xl shadow-xl space-y-6">
+            <span class="text-xs font-bold text-blue-200 tracking-wider uppercase">TOTAL WALLET BALANCE</span>
+            <div id="merchant-wallet-balance" class="text-4xl sm:text-5xl font-black font-sans tracking-tight">
+              ₹ 45,280.50
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="MERCHANT_PORTAL.openAddMoneyModal()" class="px-6 py-3 bg-white text-blue-900 hover:bg-blue-50 rounded-2xl font-black text-xs transition shadow-md flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus"></i> Add Money
+              </button>
+              <button onclick="MERCHANT_PORTAL.openSendToBankModal()" class="px-6 py-3 bg-white/20 hover:bg-white/30 text-white border border-white/20 rounded-2xl font-black text-xs backdrop-blur-md transition flex items-center gap-2">
+                <i class="fa-solid fa-building-columns"></i> Send to Bank
+              </button>
+            </div>
+          </div>
+
+          <!-- Official Bohar Card (Screenshot 3 Match) -->
+          <div class="md:col-span-5 p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
+            <div class="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-slate-100">Official Bohar</h3>
+              <p class="text-xs text-slate-500">Authorized Service Provider</p>
+            </div>
+            <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Active Status
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Recharge & Bill Payments 8-Service Grid (Screenshot 3 Match) -->
+        <div>
+          <h3 class="text-lg font-black text-slate-900 dark:text-slate-100 mb-4">Recharge & Bill Payments</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            
+            <div onclick="APP.navigate('recharge')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-mobile-screen"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">Mobile Recharge</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-21')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-satellite-dish"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">DTH</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-11')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-bolt"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">Electricity</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-19')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-car"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">FASTag Recharge</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-20')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-wifi"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">Broadband</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-16')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-fire"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">Piped Gas</span>
+            </div>
+
+            <div onclick="APP.openServiceApply('srv-ext-17')" class="cursor-pointer p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-droplet"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">Water Bill</span>
+            </div>
+
+            <div onclick="APP.navigate('services')" class="cursor-pointer p-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition text-center space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-arrow-right"></i></div>
+              <span class="text-xs font-bold text-slate-900 dark:text-slate-100 block">View All</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Recent Transactions & Flat ₹50 Cashback Banner (Screenshot 3 Match) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          
+          <!-- Recent Transactions -->
+          <div class="md:col-span-7 p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-sm text-slate-900 dark:text-slate-100">Recent Transactions</h4>
+              <button onclick="APP.navigate('customer-portal')" class="text-xs font-bold text-blue-600 hover:underline">View All</button>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-2xl flex items-center justify-between text-xs">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold"><i class="fa-solid fa-bolt"></i></div>
+                  <div>
+                    <span class="font-bold text-slate-900 dark:text-slate-100 block">SBPDCL Electricity Bill</span>
+                    <span class="text-[10px] text-slate-400">CA No: 123456789 • Today, 10:45 AM</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="font-black text-slate-900 dark:text-slate-100 block">- ₹1,240.00</span>
+                  <span class="text-[10px] font-bold text-emerald-600">Success</span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-2xl flex items-center justify-between text-xs">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold"><i class="fa-solid fa-mobile-screen"></i></div>
+                  <div>
+                    <span class="font-bold text-slate-900 dark:text-slate-100 block">Jio Prepaid Recharge</span>
+                    <span class="text-[10px] text-slate-400">+91 9876543210 • Yesterday</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="font-black text-slate-900 dark:text-slate-100 block">- ₹299.00</span>
+                  <span class="text-[10px] font-bold text-emerald-600">Success</span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-2xl flex items-center justify-between text-xs">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold"><i class="fa-solid fa-wallet"></i></div>
+                  <div>
+                    <span class="font-bold text-slate-900 dark:text-slate-100 block">Wallet Top-up</span>
+                    <span class="text-[10px] text-slate-400">HDFC Bank ****1234 • Oct 24</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="font-black text-emerald-600 block">+ ₹5,000.00</span>
+                  <span class="text-[10px] font-bold text-emerald-600">Success</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flat ₹50 Cashback Banner Card (Screenshot 3 Match) -->
+          <div class="md:col-span-5 p-6 bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 dark:from-amber-950/60 dark:to-orange-950/60 rounded-3xl border border-amber-300 dark:border-amber-700 shadow-sm space-y-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-orange-500 text-white uppercase tracking-wide">
+              CASHBACK OFFER
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+              Get Flat ₹50 Cashback
+            </h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300">
+              On your first DTH recharge of the month with promo code.
+            </p>
+            <div class="flex items-center gap-2 pt-2">
+              <div class="p-2.5 bg-white/80 dark:bg-slate-900/80 rounded-xl font-mono font-bold text-xs text-slate-800 dark:text-slate-200">
+                Code: <span class="text-orange-600 font-black">DTH50</span>
+              </div>
+              <button onclick="APP.navigate('recharge')" class="flex-1 py-2.5 bg-amber-900 hover:bg-amber-950 text-white rounded-xl font-bold text-xs transition">
+                Recharge Now
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Merchant ID Card Canvas Generator Box -->
+        <div class="p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-id-card-clip text-amber-500"></i> Official Merchant & CSC VLE ID Card
+            </h4>
+            <button onclick="window.print()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white transition">
+              <i class="fa-solid fa-print"></i> Print Merchant ID
+            </button>
+          </div>
+          <div class="flex items-center justify-center p-2 bg-slate-50 dark:bg-slate-900/50 rounded-2xl">
+            <canvas id="merchant-id-canvas" class="max-w-full h-auto rounded-2xl shadow-xl"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       VIEW: SUPER ADMIN PORTAL
+       ========================================== -->
+  <main id="view-admin-portal" class="app-view hidden flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Admin Sidebar -->
+      <div class="lg:col-span-3 space-y-6">
+        <div class="p-6 bg-slate-900 text-white rounded-3xl border border-slate-800 shadow-xl space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-lg font-bold">
+              <i class="fa-solid fa-crown text-amber-400"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm">Super Admin Hub</h3>
+              <span class="text-[10px] font-mono text-cyan-400">Root Access • 2026</span>
+            </div>
+          </div>
+
+          <nav class="space-y-1 pt-2">
+            <button onclick="ADMIN_PORTAL.switchTab('dashboard')" id="admin-nav-dashboard" class="admin-nav-item w-full px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-chart-pie"></i> Overview & Analytics
+            </button>
+            <button onclick="ADMIN_PORTAL.switchTab('requests')" id="admin-nav-requests" class="admin-nav-item w-full px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-list-check"></i> Application Requests
+            </button>
+            <button onclick="ADMIN_PORTAL.switchTab('services')" id="admin-nav-services" class="admin-nav-item w-full px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-sliders"></i> Master Services (208)
+            </button>
+            <button onclick="ADMIN_PORTAL.switchTab('customers')" id="admin-nav-customers" class="admin-nav-item w-full px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-users"></i> Registered Citizens
+            </button>
+            <button onclick="ADMIN_PORTAL.switchTab('payments')" id="admin-nav-payments" class="admin-nav-item w-full px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-money-bill-wave"></i> Payment Gateway Logs
+            </button>
+            <button onclick="ADMIN_PORTAL.switchTab('content')" id="admin-nav-content" class="admin-nav-item w-full px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 font-semibold text-xs flex items-center gap-3 transition">
+              <i class="fa-solid fa-bullhorn"></i> Circulars & Notices
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Admin Main Panel -->
+      <div class="lg:col-span-9 space-y-6">
+        
+        <!-- Panel: Dashboard -->
+        <div id="admin-panel-dashboard" class="admin-view-panel space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <span class="text-xs text-slate-400 font-bold uppercase block">Citizens</span>
+              <div id="adm-stat-customers" class="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">189</div>
+            </div>
+            <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <span class="text-xs text-slate-400 font-bold uppercase block">CSC Desks</span>
+              <div id="adm-stat-merchants" class="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">48</div>
+            </div>
+            <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <span class="text-xs text-slate-400 font-bold uppercase block">Total Orders</span>
+              <div id="adm-stat-total-req" class="text-2xl font-black text-blue-600 dark:text-cyan-400 mt-1">516</div>
+            </div>
+            <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+              <span class="text-xs text-slate-400 font-bold uppercase block">Total Volume</span>
+              <div id="adm-stat-revenue" class="text-2xl font-black text-emerald-600 mt-1">₹28,490.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Requests -->
+        <div id="admin-panel-requests" class="admin-view-panel hidden p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-lg text-slate-900 dark:text-slate-100">Live Service Applications</h3>
+            <div class="flex gap-2 text-xs">
+              <button onclick="ADMIN_PORTAL.renderRequestsTable('all')" class="px-3 py-1 bg-slate-100 dark:bg-slate-700 rounded-lg font-bold">All</button>
+              <button onclick="ADMIN_PORTAL.renderRequestsTable('pending')" class="px-3 py-1 bg-amber-50 text-amber-600 rounded-lg font-bold">Pending</button>
+              <button onclick="ADMIN_PORTAL.renderRequestsTable('completed')" class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-lg font-bold">Completed</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                  <th class="py-2.5 px-4 font-bold">ID</th>
+                  <th class="py-2.5 px-4 font-bold">Service</th>
+                  <th class="py-2.5 px-4 font-bold">Applicant</th>
+                  <th class="py-2.5 px-4 font-bold">Fee</th>
+                  <th class="py-2.5 px-4 font-bold">Date</th>
+                  <th class="py-2.5 px-4 font-bold">Status</th>
+                  <th class="py-2.5 px-4 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-requests-tbody">
+                <!-- Filled by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel: Services -->
+        <div id="admin-panel-services" class="admin-view-panel hidden p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <h3 class="font-black text-lg text-slate-900 dark:text-slate-100">Master Service Catalog Management</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                  <th class="py-2.5 px-4 font-bold">Code</th>
+                  <th class="py-2.5 px-4 font-bold">Service Name</th>
+                  <th class="py-2.5 px-4 font-bold">Category</th>
+                  <th class="py-2.5 px-4 font-bold">Govt Fee</th>
+                  <th class="py-2.5 px-4 font-bold">Operator Fee</th>
+                  <th class="py-2.5 px-4 font-bold text-right">Edit</th>
+                </tr>
+              </thead>
+              <tbody id="admin-services-tbody">
+                <!-- Filled by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel: Customers -->
+        <div id="admin-panel-customers" class="admin-view-panel hidden p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <h3 class="font-black text-lg text-slate-900 dark:text-slate-100">Registered Citizen Directory</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                  <th class="py-2.5 px-4 font-bold">ID</th>
+                  <th class="py-2.5 px-4 font-bold">Name</th>
+                  <th class="py-2.5 px-4 font-bold">Mobile</th>
+                  <th class="py-2.5 px-4 font-bold">City</th>
+                  <th class="py-2.5 px-4 font-bold">Wallet</th>
+                  <th class="py-2.5 px-4 font-bold">Status</th>
+                  <th class="py-2.5 px-4 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody">
+                <!-- Filled by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel: Payments -->
+        <div id="admin-panel-payments" class="admin-view-panel hidden p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <h3 class="font-black text-lg text-slate-900 dark:text-slate-100">Live Payment Gateway Log</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                  <th class="py-2.5 px-4 font-bold">TXN ID</th>
+                  <th class="py-2.5 px-4 font-bold">Date</th>
+                  <th class="py-2.5 px-4 font-bold">Description</th>
+                  <th class="py-2.5 px-4 font-bold">Amount</th>
+                  <th class="py-2.5 px-4 font-bold">Method</th>
+                  <th class="py-2.5 px-4 font-bold text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-payments-tbody">
+                <!-- Filled by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel: Content / Notices -->
+        <div id="admin-panel-content" class="admin-view-panel hidden p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-lg text-slate-900 dark:text-slate-100">Live Circulars & Tickers</h3>
+            <button onclick="ADMIN_PORTAL.openNewNoticeModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Add Broadcast
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                  <th class="py-2.5 px-4 font-bold">Date</th>
+                  <th class="py-2.5 px-4 font-bold">Tag</th>
+                  <th class="py-2.5 px-4 font-bold">Announcement Title</th>
+                  <th class="py-2.5 px-4 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-notices-tbody">
+                <!-- Filled by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MODAL: ADMIN REQUEST ACTION
+       ========================================== -->
+  <div id="admin-request-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100">Manage Application: <span id="adm-modal-req-id" class="font-mono text-blue-600"></span></h3>
+        <button onclick="ADMIN_PORTAL.closeActionModal()" class="text-slate-400 hover:text-slate-600 text-sm"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <span class="text-slate-400 block text-[10px]">Service</span>
+          <strong id="adm-modal-service" class="text-slate-800 dark:text-slate-200"></strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">Applicant</span>
+          <strong id="adm-modal-applicant" class="text-slate-800 dark:text-slate-200"></strong>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Status Update</label>
+          <select id="adm-modal-status-select" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Approved">Approved</option>
+            <option value="Completed">Completed</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Govt Acknowledgment / Ref No</label>
+          <input type="text" id="adm-modal-ack" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Officer Remarks</label>
+          <textarea id="adm-modal-remarks" rows="2" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="ADMIN_PORTAL.saveRequestAction()" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">Save Changes</button>
+        <button onclick="ADMIN_PORTAL.closeActionModal()" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 1: SERVICE APPLICATION FORM
+       ========================================== -->
+  <div id="service-apply-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-xl w-full border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in duration-150">
+      
+      <div class="p-6 bg-gradient-to-r from-blue-700 to-cyan-600 text-white flex items-start justify-between">
+        <div>
+          <span id="modal-srv-cat" class="text-[11px] font-bold uppercase tracking-wider text-cyan-200">Category</span>
+          <h3 id="modal-srv-name" class="text-xl font-extrabold mt-0.5">Service Name</h3>
+          <p id="modal-srv-desc" class="text-xs text-blue-100 mt-1 line-clamp-2">Description</p>
+        </div>
+        <button onclick="APP.closeServiceModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center flex-shrink-0 ml-3">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 grid grid-cols-3 gap-2 text-center text-xs">
+        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-400 block text-[10px]">Processing</span>
+          <strong id="modal-srv-time" class="font-bold text-slate-800 dark:text-slate-200 text-xs">24-48 Hours</strong>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-400 block text-[10px]">Govt Fee</span>
+          <strong id="modal-srv-govt-fee" class="font-bold text-slate-800 dark:text-slate-200 text-xs">₹50</strong>
+        </div>
+        <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800">
+          <span class="text-blue-600 dark:text-cyan-400 block text-[10px]">Total Payable</span>
+          <strong id="modal-srv-total-fee" class="font-black text-blue-700 dark:text-cyan-300 text-sm">₹100</strong>
+        </div>
+      </div>
+
+      <form id="service-application-form" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Required Documents to Keep Ready</label>
+          <ul id="modal-srv-docs" class="space-y-1 bg-slate-100 dark:bg-slate-900/40 p-3 rounded-xl">
+            <!-- Filled dynamically -->
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Applicant Full Name *</label>
+            <input type="text" id="form-applicant-name" required value="Shivam Kumar" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Mobile Number (SMS Alert) *</label>
+            <input type="tel" id="form-applicant-phone" maxlength="10" required value="9110155903" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Upload Document Copy (Marksheet / Aadhaar / Photo)</label>
+          <input type="file" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Additional Notes / Roll Number (Optional)</label>
+          <input type="text" id="form-applicant-notes" placeholder="Enter registration or roll number if applicable" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100">
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold text-sm rounded-2xl shadow-xl shadow-blue-500/20 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock"></i> Proceed to Secure Checkout
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: INTEGRATED PAYMENT GATEWAY
+       ========================================== -->
+  <div id="payment-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden relative my-8">
+      
+      <div id="pay-processing-overlay" class="absolute inset-0 z-20 bg-white/95 dark:bg-slate-900/95 hidden flex-col items-center justify-center p-6 text-center space-y-4">
+        <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <h4 class="font-bold text-base text-slate-900 dark:text-slate-100">Securing Payment...</h4>
+        <p class="text-xs text-slate-500">Connecting to Unified Payments Gateway</p>
+      </div>
+
+      <div class="p-6 bg-slate-950 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-cyan-400">Payment Gateway</span>
+          <h3 id="pay-service-title" class="font-bold text-base text-white mt-0.5 line-clamp-1">Service Checkout</h3>
+          <p class="text-xs text-slate-400">Applicant: <span id="pay-applicant-name">Shivam Kumar</span></p>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] text-slate-400 block">Amount to Pay</span>
+          <span id="pay-amount-display" class="text-2xl font-black text-emerald-400">₹100.00</span>
+        </div>
+      </div>
+
+      <div class="flex border-b border-slate-200 dark:border-slate-700 text-xs font-bold">
+        <button onclick="PAYMENT_GATEWAY.switchTab('upi')" id="pay-tab-upi" class="pay-tab-btn flex-1 py-3 text-center border-b-2 border-primary text-primary bg-blue-50 dark:bg-blue-900/20 transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-qrcode"></i> UPI QR
+        </button>
+        <button onclick="PAYMENT_GATEWAY.switchTab('wallet')" id="pay-tab-wallet" class="pay-tab-btn flex-1 py-3 text-center border-b-2 border-transparent text-gray-500 transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-wallet"></i> SOS Wallet
+        </button>
+        <button onclick="PAYMENT_GATEWAY.switchTab('card')" id="pay-tab-card" class="pay-tab-btn flex-1 py-3 text-center border-b-2 border-transparent text-gray-500 transition flex items-center justify-center gap-1.5">
+          <i class="fa-regular fa-credit-card"></i> Card
+        </button>
+      </div>
+
+      <div id="pay-content-upi" class="pay-tab-content p-6 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 rounded-full text-xs font-bold">
+          <i class="fa-regular fa-clock"></i> QR Expires in: <span id="qr-timer-display" class="font-mono">03:00</span>
+        </div>
+
+        <div class="p-4 bg-white rounded-2xl border-2 border-slate-200 inline-block shadow-md">
+          <div class="w-44 h-44 bg-slate-950 p-2 rounded-xl flex flex-col justify-between items-center text-white relative">
+            <div class="w-full flex justify-between">
+              <div class="w-10 h-10 border-4 border-cyan-400 bg-white rounded flex items-center justify-center"><div class="w-4 h-4 bg-slate-900"></div></div>
+              <div class="w-10 h-10 border-4 border-cyan-400 bg-white rounded flex items-center justify-center"><div class="w-4 h-4 bg-slate-900"></div></div>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center font-bold text-xs text-white shadow-lg">SOS</div>
+            <div class="w-full flex justify-between">
+              <div class="w-10 h-10 border-4 border-cyan-400 bg-white rounded flex items-center justify-center"><div class="w-4 h-4 bg-slate-900"></div></div>
+              <div class="text-[9px] font-mono text-cyan-300 font-bold self-end">BHIM UPI</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500">Scan using any UPI App: GPay, PhonePe, Paytm, BHIM</p>
+
+        <button onclick="PAYMENT_GATEWAY.processUPIPayment()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-circle-check"></i> I Have Paid / Auto-Detect Payment
+        </button>
+      </div>
+
+      <div id="pay-content-wallet" class="pay-tab-content hidden p-6 space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Available Balance</span>
+            <strong id="pay-wallet-balance" class="text-xl font-black text-slate-900 dark:text-slate-100">₹2,450.00</strong>
+          </div>
+          <button onclick="openWalletTopup()" class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold">+ Add Funds</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Enter 4-Digit Security PIN</label>
+          <input type="password" id="wallet-pay-pin" maxlength="4" placeholder="Default PIN: 1234" value="1234" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-center tracking-widest text-lg font-bold text-slate-900 dark:text-slate-100">
+        </div>
+
+        <button onclick="PAYMENT_GATEWAY.processWalletPayment()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg transition">
+          Pay Instantly from Wallet
+        </button>
+      </div>
+
+      <div id="pay-content-card" class="pay-tab-content hidden p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Card Number</label>
+          <input type="text" value="4532 8491 0021 8912" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Expiry</label>
+            <input type="text" value="08/29" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">CVV</label>
+            <input type="password" maxlength="3" value="382" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono">
+          </div>
+        </div>
+        <button onclick="PAYMENT_GATEWAY.processCardPayment()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">
+          Authorize Card Payment
+        </button>
+      </div>
+
+      <div class="p-4 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-700 text-center">
+        <button onclick="PAYMENT_GATEWAY.closeModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+          Cancel Transaction
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3: KYC SUCCESS VERIFICATION POPUP
+       (Screenshot 4 Match)
+       ========================================== -->
+  <div id="kyc-success-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-8 text-center space-y-6 animate-in fade-in zoom-in duration-200">
+      
+      <!-- Green Checkmark Icon (Screenshot 4 Match) -->
+      <div class="w-20 h-20 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border-4 border-emerald-100 dark:border-emerald-800 flex items-center justify-center mx-auto text-emerald-500 text-3xl shadow-inner">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-2xl font-black text-slate-900 dark:text-slate-100">KYC Verification Successful!</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
+          The customer profile is now active and all services are unlocked.
+        </p>
+      </div>
+
+      <!-- Action Buttons (Screenshot 4 Match) -->
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="APP.closeKycSuccessModal(); APP.navigate('customer-portal');" class="flex-1 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold text-xs transition shadow-md">
+          View Profile
+        </button>
+        <button onclick="APP.closeKycSuccessModal(); APP.navigate('home');" class="flex-1 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold text-xs hover:bg-slate-200 transition">
+          Back to Dashboard
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 4: OFFICIAL PAYMENT RECEIPT
+       ========================================== -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden printable-area my-8">
+      
+      <div class="p-6 bg-emerald-600 text-white text-center">
+        <div class="w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center text-2xl mx-auto mb-2">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="text-lg font-black">Payment Successful!</h3>
+        <p class="text-xs text-emerald-100 mt-0.5">Application Submitted & Verified</p>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs">
+        <div class="text-center pb-3 border-b border-slate-100 dark:border-slate-700">
+          <span class="text-slate-400 block text-[10px] uppercase font-bold">Official Tracking Number</span>
+          <span id="rcp-req-id" class="text-lg font-black font-mono text-blue-600 dark:text-cyan-400">SOS-REQ-98412</span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between"><span class="text-slate-500">Service:</span><strong id="rcp-service" class="font-bold text-slate-800 dark:text-slate-200 text-right">Aadhaar PVC Card</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Applicant:</span><span id="rcp-applicant" class="font-semibold">Shivam Kumar</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Mobile:</span><span id="rcp-phone">9110155903</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Fee Paid:</span><strong id="rcp-amount" class="text-emerald-600 font-black text-sm">₹80.00</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Payment Channel:</span><span id="rcp-method">UPI QR</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Transaction Ref:</span><span id="rcp-ref" class="font-mono text-[11px]">UPI/84910281</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Govt Acknowledgment:</span><span id="rcp-ack" class="font-mono text-blue-600 font-bold">ACK-7849102</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Timestamp:</span><span id="rcp-date" class="text-slate-400">2026-08-23 10:45</span></div>
+        </div>
+
+        <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl text-[11px] text-slate-500 text-center leading-relaxed">
+          📍 Shivam Online Services • Anandi Chhapra, Sahebganj, Muzaffarpur, Bihar – 843125 | Helpline: 9110155903
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex items-center gap-3 no-print">
+        <button onclick="window.print()" class="flex-1 py-2.5 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold hover:bg-slate-300 transition">
+          <i class="fa-solid fa-print"></i> Print Receipt
+        </button>
+        <button onclick="document.getElementById('receipt-modal').classList.add('hidden'); APP.navigate('customer-portal');" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
+          Track Status
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 5: FUZZY SEARCH MODAL (Ctrl+K)
+       ========================================== -->
+  <div id="global-search-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-start justify-center p-4 pt-16">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      
+      <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+        <input type="text" id="global-search-input" placeholder="Search 200+ services, colleges, universities (e.g. 'BRABU', 'CN College', 'Aadhaar', 'PAN')..." class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none placeholder-slate-400">
+        <button id="close-search-btn" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-2 py-1 bg-slate-100 dark:bg-slate-700 rounded-lg">ESC</button>
+      </div>
+
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 space-y-1">
+        <div class="p-8 text-center text-slate-400 text-sm">
+          Type any service or college name to quickly search...
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER (Official Credentials & Contact)
+       ========================================== -->
+  <footer class="bg-slate-950 text-white border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Business Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white text-lg font-bold">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="text-lg font-black">Shivam Online Services</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Authorized CSC Digital Citizen Facilitation Center providing 200+ e-governance, banking, university admissions, recharge and IRCTC travel services across Bihar.
+          </p>
+          <div class="flex items-center gap-3 text-slate-400 text-sm">
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-4">Core Portals</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#services" onclick="APP.navigate('services')" class="hover:text-white transition">200+ Digital Services</a></li>
+            <li><a href="#university" onclick="APP.navigate('university')" class="hover:text-white transition">BRABU & 6 Colleges Portals</a></li>
+            <li><a href="#recharge" onclick="APP.navigate('recharge')" class="hover:text-white transition">20-Plan Mobile Recharge</a></li>
+            <li><a href="#travel" onclick="APP.navigate('travel')" class="hover:text-white transition">IRCTC Train & Tour Packages</a></li>
+            <li><a href="#digital-tools" onclick="APP.navigate('digital-tools')" class="hover:text-white transition">PDF Tools & Passport Studio</a></li>
+          </ul>
+        </div>
+
+        <!-- Key Services -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-4">Popular Counters</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#services" onclick="APP.openServiceApply('aadh-01')" class="hover:text-white transition">Aadhaar Demographic Update</a></li>
+            <li><a href="#services" onclick="APP.openServiceApply('pan-01')" class="hover:text-white transition">New PAN Form 49A</a></li>
+            <li><a href="#services" onclick="APP.openServiceApply('rtps-01')" class="hover:text-white transition">Bihar RTPS Caste & Income</a></li>
+            <li><a href="#services" onclick="APP.openServiceApply('bnk-aeps-01')" class="hover:text-white transition">AEPS Cash Withdrawal</a></li>
+            <li><a href="#services" onclick="APP.openServiceApply('ins-01')" class="hover:text-white transition">Ayushman Bharat Golden Card</a></li>
+          </ul>
+        </div>
+
+        <!-- Office Details -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-4">Office & Support</h4>
+          <p class="text-xs text-slate-300 flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-red-400 mt-0.5"></i>
+            <span>Anandi Chhapra, Sahebganj,<br>Muzaffarpur, Bihar – 843125</span>
+          </p>
+          <p class="text-xs text-slate-300 flex items-center gap-2.5">
+            <i class="fa-solid fa-phone text-emerald-400"></i>
+            <a href="tel:9110155903" class="hover:text-cyan-400 font-bold">9110155903</a>
+          </p>
+          <p class="text-xs text-slate-300 flex items-center gap-2.5">
+            <i class="fa-solid fa-envelope text-blue-400"></i>
+            <a href="mailto:support@shivamonlineservices.com" class="hover:text-cyan-400">support@shivamonlineservices.com</a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+        © 2026 Shivam Online Services. All Rights Reserved. Authorized CSC Digital Seva Provider.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================== -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 py-2 px-3 shadow-2xl flex items-center justify-around text-center">
+    <button onclick="APP.navigate('home')" data-nav="home" class="bottom-nav-item flex flex-col items-center text-blue-600 dark:text-cyan-400">
+      <i class="fa-solid fa-house text-lg mb-0.5"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="APP.navigate('services')" data-nav="services" class="bottom-nav-item flex flex-col items-center text-slate-400">
+      <i class="fa-solid fa-layer-group text-lg mb-0.5"></i>
+      <span class="text-[10px] font-bold">200+ Services</span>
+    </button>
+    <button onclick="APP.navigate('university')" data-nav="university" class="bottom-nav-item flex flex-col items-center text-slate-400">
+      <i class="fa-solid fa-graduation-cap text-lg mb-0.5"></i>
+      <span class="text-[10px] font-bold">Universities</span>
+    </button>
+    <button onclick="APP.navigate('recharge')" data-nav="recharge" class="bottom-nav-item flex flex-col items-center text-slate-400">
+      <i class="fa-solid fa-bolt text-lg mb-0.5"></i>
+      <span class="text-[10px] font-bold">Recharge</span>
+    </button>
+    <button onclick="APP.navigate('customer-portal')" data-nav="customer-portal" class="bottom-nav-item flex flex-col items-center text-slate-400">
+      <i class="fa-solid fa-user text-lg mb-0.5"></i>
+      <span class="text-[10px] font-bold">Account</span>
+    </button>
+  </div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/data/servicesData.js"></script>
+  <script src="js/data/plansData.js"></script>
+  <script src="js/data/travelData.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/digitalTools.js"></script>
+  <script src="js/paymentModal.js"></script>
+  <script src="js/merchant.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
